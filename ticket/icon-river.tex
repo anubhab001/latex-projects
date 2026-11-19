@@ -1,0 +1,25 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{xcolor}
+\definecolor{riverblue}{HTML}{3D8FD6}
+\definecolor{riverbluelight}{HTML}{6FB4E8}
+\definecolor{reedgreen}{HTML}{5CA85C}
+\definecolor{pebble}{HTML}{9A9A9A}
+\begin{document}
+\begin{tikzpicture}[scale=1]
+	\fill[riverblue] (-1,-0.1) .. controls (-0.6,0.25) and (-0.2,-0.25) .. (0.2,0.1)
+		.. controls (0.6,0.45) and (1,-0.05) .. (1,-0.05)
+		-- (1,-0.55) .. controls (0.6,-0.2) and (0.2,-0.6) .. (-0.2,-0.25)
+		.. controls (-0.6,-0.6) and (-1,-0.3) .. (-1,-0.3) -- cycle;
+	\fill[riverbluelight] (-1,0.15) .. controls (-0.6,0.5) and (-0.2,0) .. (0.2,0.35)
+		.. controls (0.6,0.7) and (1,0.2) .. (1,0.2)
+		-- (1,-0.05) .. controls (0.6,0.45) and (0.2,0.1) .. (-0.2,0.25)
+		.. controls (-0.6,0.6) and (-1,0.25) .. (-1,0.25) -- cycle;
+	\fill[pebble] (-0.9,-0.75) circle (0.08);
+	\fill[pebble] (-0.7,-0.85) circle (0.06);
+	\fill[pebble] (0.85,-0.8) circle (0.07);
+	\draw[reedgreen, line width=1.6pt] (0.9,-0.6) -- (0.75,0.35);
+	\draw[reedgreen, line width=1.6pt] (1.05,-0.6) -- (1.1,0.25);
+	\fill[reedgreen] (0.75,0.35) ellipse (0.08 and 0.16);
+	\fill[reedgreen] (1.1,0.25) ellipse (0.07 and 0.14);
+\end{tikzpicture}
+\end{document}

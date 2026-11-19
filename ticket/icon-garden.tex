@@ -1,0 +1,21 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{xcolor}
+\definecolor{potbrown}{HTML}{C1694F}
+\definecolor{potbrownlight}{HTML}{D98A66}
+\definecolor{leafgreen}{HTML}{4C9A4C}
+\definecolor{leafgreendark}{HTML}{357A35}
+\definecolor{petalpink}{HTML}{E8527A}
+\definecolor{petalcenter}{HTML}{F5C64B}
+\begin{document}
+\begin{tikzpicture}[scale=1]
+	\fill[potbrown] (-0.6,-1) -- (0.6,-1) -- (0.45,0) -- (-0.45,0) -- cycle;
+	\fill[potbrownlight] (-0.45,0) rectangle (0.45,0.12);
+	\draw[leafgreendark, line width=2pt] (0,0.1) -- (0,0.9);
+	\fill[leafgreen] (0,0.45) .. controls (0.5,0.55) and (0.5,0.1) .. (0,0.25) .. controls (-0.1,0.1) and (-0.1,0.4) .. (0,0.45);
+	\fill[leafgreen] (0,0.65) .. controls (-0.5,0.75) and (-0.5,0.3) .. (0,0.45) .. controls (0.1,0.3) and (0.1,0.6) .. (0,0.65);
+	\foreach \ang in {0,60,120,180,240,300}{
+		\fill[petalpink] ({0+0.32*cos(\ang)},{1.1+0.32*sin(\ang)}) circle (0.28);
+	}
+	\fill[petalcenter] (0,1.1) circle (0.26);
+\end{tikzpicture}
+\end{document}

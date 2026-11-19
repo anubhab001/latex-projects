@@ -1,0 +1,142 @@
+
+\documentclass[a4paper,10pt]{article}
+\usepackage{fontawesome}
+% load ticket.sty with the appropriate ticket definition
+\usepackage[myspec,emptycrossmark,rowmode]{ticket} %freepin3
+\usepackage{draftwatermark} %https://tex.stackexchange.com/questions/118939/add-watermark-that-overlays-the-images
+
+\makeatother
+\usepackage{graphicx}
+\usepackage{xcolor}
+%\usepackage{layout}
+% make your default ticket. \ticketdefault is somewhat like a background
+% here it is empty, because we use different tickets for the front an
+% the back of our card
+\newcounter{cntt}
+% Format macro used for every digit, adjust to your liking:
+\newcommand*{\boxeddigit}[1]{\fbox{#1}\hspace{-\fboxrule}} %https://tex.stackexchange.com/a/22383/38244
+% A theme file may \def\THEMECOLOR{<xcolor expression>} before \input-ing
+% this file; falls back to black so untouched tickets render as before.
+\ifx\THEMECOLOR\undefined \def\THEMECOLOR{black} \fi
+\renewcommand{\ticketdefault}{%
+
+	\put(2.5, 44.5){\textcolor{\THEMECOLOR}{\rule{70mm}{1mm}}}
+%	\put( 5, 13){\line(1,0){60}}
+	\ifx\GST\undefined
+	\else
+		\put(2.5, 42){\footnotesize GST Reg. \No XX-XXXXXXX-X }%
+	\fi
+
+	\ifx\coupon\undefined
+			\put(2.5, 38){\footnotesize \ORG}
+			\put(2.5, 34){\small \UNIT}
+	\else
+		\put(.65, 33.5){\tiny \ORG}
+		\put(.65, 31.5){\tiny \UNIT}
+	\fi
+	
+%%%	\put(2.5, 22){\scriptsize Acknowledgment receipt for payment of {\normalsize\$\M}\textsuperscript{*} for}
+	\ifx\M\undefined	\else
+	\put(2.5, 22){\scriptsize Acknowledgment receipt for payment of {\normalsize\$\M} (inclusive of 7\% GST) %\textsuperscript{*}
+		 for}
+	\fi
+	%\put(79,  1.15){\includegraphics[width=10.75mm]{gsc-logo}}
+	\put(2.5, 17){\color{\THEMECOLOR}\bfseries\normalsize{\sffamily \T}}
+	\ifx\Ttwo\undefined	\else
+	\put(2.5, 21){\bfseries\small{\sffamily \Ttwo}}
+	\fi
+	\ifx\D\undefined	\else
+	\put(2.5,  12){\color{\THEMECOLOR}\footnotesize\faCalendar~\D}
+	\fi
+	\ifx\Ti\undefined	\else
+	
+	\put(53.5, 12){\footnotesize\faClockO~\Ti}
+	%\put(46, 12){\footnotesize\faClockO~\Ti}
+	\fi
+	\ifx\G\undefined	\else
+	\put(2.5, 8) {\color{\THEMECOLOR}\footnotesize{\faMapMarker~\G}}
+	\fi
+	\ifx\C\undefined	\else
+	\put(53.2, 8){{\small \faMobilePhone}\footnotesize{~\C}}
+	\fi
+	\ifx\CONTACTTWO\undefined %https://tex.stackexchange.com/a/2437/38244
+	%% Do this if it is undefineD
+	\else
+	\put(2.5, 4){\footnotesize {\faMobile~\CONTACTTWO}}
+	\fi
+	\ifx\REPORTING\undefined
+	\else
+	\put(53.2, 4){\footnotesize {\faGroup~\REPORTING}}
+	\fi
+	% A theme file may \def\THEMEICON{<pdf name, no extension>} before
+	% \input-ing this file, to place a small decorative mark on the ticket.
+	\ifx\THEMEICON\undefined\else
+	\put(70, 24){\includegraphics[height=9mm]{\THEMEICON}}
+	\fi
+
+%	\put (5, 22){\scriptsize Acknowledgment receipt for payment of S\$30\textsuperscript{*} for}
+%	\put(15, 17){\bfseries\large \T}
+%%%%\put(2.5,  3){\scriptsize\textsuperscript{*}Inclusive of 7\% GST}
+	\ifx\Checkbox\undefined	\else
+	\setcounter{cntt}{0}
+	\ifnum\Checkbox=0 %% do nothing
+	\else
+	\ifnum\Checkbox=1
+	\put(40, 2.75){\color{\THEMECOLOR!60}\faTicket}
+	\else
+	\put(31, 2.75){\small\faTicket	\whiledo{\thecntt<\Checkbox}{\stepcounter{cntt} \small\color{\THEMECOLOR!60} \boxeddigit{\thecntt}}}
+	\fi
+	\fi
+	\fi
+	%{$\circ$$\circ$$\circ$$\circ$$\circ$$\circ$$\circ$$\circ$$\circ$}
+}
+%\input xintexpr.sty\relax % compile with etex or pdftex
+%https://tex.stackexchange.com/a/133326/38244
+%\usepackage{calc} %https://tex.stackexchange.com/a/30085/38244
+\newcounter{cnte}
+\newcounter{cntee}
+%\newcounter{cnten}
+%\newcounter{cnted}
+
+% macro to use \xinttheiexpr which will round to the nearest whole number.
+%\def\roundandprint #1{\xinttheiexpr #1\relax }
+
+\newcommand\z[1]{\ifnum #1 < 10 0\fi \ifnum #1 < 100 0\fi #1}
+
+
+% now what do you like to put in your ticket
+\newcommand{\acard}[2]{\ticket{%
+%    \put( 7, 20){\large Hello!}%
+	%\addtocounter{cnt}{{#1}}
+	\setcounter{cnte}{\I}
+	\addtocounter{cnte}{#1}
+	\setcounter{cntee}{\thecnte}	
+%	\def\n{\xintexpr \thecnte / 100\relax}
+%	\def\d{\xintexpr \thecnte \% 100\relax}
+    \put(76, 42){\footnotesize\No {\S\bfseries {\normalsize\z{\thecnte}}}}%
+ %%%   \addtocounter{cnte}{-1}
+ \ifx\coupon\undefined 
+    	\put(93, 6.5){\rotatebox[]{-90}{\textcolor{black!40}{\huge\z{\thecnte}}}} 
+    	\else
+   	\put(3, 4.5){\rotatebox[]{-90}{\textcolor{black!40}{\huge\z{\thecnte}}}} 
+   	\fi
+%%%%%\put(50, 3) {\scriptsize #2} 
+	\put(2.5, 1.5) {\scriptsize {#2}} 
+}}
+
+% a counter, which makes life easier...
+\newcounter{numcards}
+
+\usepackage[scaled=0.85]{beramono}
+
+\begin{document}
+	
+\setcounter{numcards}{0}
+\ticketreset\clearpage%
+\makeatletter\@cutmarkfalse\@boxedtrue\makeatother
+%\makeatletter\@crossmarkfalse\@circlemarktrue\makeatother
+	
+\whiledo{\thenumcards<\ticketcount}{\stepcounter{numcards}\acard{\thenumcards}{\O}\addtocounter{numcards}{0}\acard{\thenumcards}{\P}}	
+	
+	
+\end{document}
