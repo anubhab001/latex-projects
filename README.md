@@ -11,7 +11,7 @@ cd ticket
 pdflatex river-side-walk.tex
 ```
 
-It needs the `ticket`, `fontawesome` and `draftwatermark` packages.
+It needs the `ticket` and `fontawesome` packages.
 
 ![River side walk](ticket/river-side-walk-preview.png)
 
